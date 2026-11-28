@@ -9,10 +9,32 @@ import {
 } from "./fixtures.ts";
 
 /**
- * Returns a field in the open dialog
+ * Returns a field in the open dialog or drawer
  */
-const input = (page: Page, name: string) =>
-	dialog(page).locator(`.k-field-name-${name}`).getByRole("textbox");
+const input = (page: Page, name: string, modal = dialog) =>
+	modal(page).locator(`.k-field-name-${name}`).getByRole("textbox");
+
+/**
+ * Opens a form dialog or drawer with one text
+ * field, over the dialog or drawer that is open
+ */
+const open = async (page: Page, type: "dialog" | "drawer", name: string) => {
+	// the Panel sets `window.panel` only after the page has loaded
+	await page.waitForFunction(() => "panel" in window);
+	await page.evaluate(
+		async ({ name, type }) => {
+			const { panel } = window as unknown as {
+				panel: Record<string, { open: (modal: object) => Promise<unknown> }>;
+			};
+
+			await panel[type].open({
+				component: `k-form-${type}`,
+				props: { fields: { [name]: { label: name, type: "text" } }, value: {} }
+			});
+		},
+		{ name, type }
+	);
+};
 
 /**
  * Overlays (dialogs and drawers) focus the first element with
@@ -83,6 +105,28 @@ test.describe("dialogs", () => {
 
 		await expect(dialog(page).getByRole("searchbox")).toBeFocused();
 	});
+
+	test("focuses a dialog that opens over another one", async ({ page }) => {
+		await page.goto("/panel/site");
+		await open(page, "dialog", "a");
+		await expect(input(page, "a")).toBeFocused();
+		await open(page, "dialog", "b");
+
+		await expect(input(page, "b")).toBeFocused();
+	});
+
+	test("focuses the previous dialog when the nested one closes", async ({
+		page
+	}) => {
+		await page.goto("/panel/site");
+		await open(page, "dialog", "a");
+		await expect(input(page, "a")).toBeFocused();
+		await open(page, "dialog", "b");
+		await expect(input(page, "b")).toBeVisible();
+		await dialog(page).getByRole("button", { name: "Cancel" }).click();
+
+		await expect(input(page, "a")).toBeFocused();
+	});
 });
 
 test.describe("drawers", () => {
@@ -95,5 +139,27 @@ test.describe("drawers", () => {
 		await expect(drawer(page)).toBeVisible();
 
 		await expect(drawer(page).getByRole("textbox").first()).toBeFocused();
+	});
+
+	test("focuses a drawer that opens over another one", async ({ page }) => {
+		await page.goto("/panel/site");
+		await open(page, "drawer", "a");
+		await expect(input(page, "a", drawer)).toBeFocused();
+		await open(page, "drawer", "b");
+
+		await expect(input(page, "b", drawer)).toBeFocused();
+	});
+
+	test("focuses the previous drawer when the nested one closes", async ({
+		page
+	}) => {
+		await page.goto("/panel/site");
+		await open(page, "drawer", "a");
+		await expect(input(page, "a", drawer)).toBeFocused();
+		await open(page, "drawer", "b");
+		await expect(input(page, "b", drawer)).toBeVisible();
+		await page.keyboard.press("Escape");
+
+		await expect(input(page, "a", drawer)).toBeFocused();
 	});
 });
