@@ -23,6 +23,42 @@ restoreAfterEach("content", (file) => /^site\..+\.txt$/.test(file));
 const breadcrumb = (page: Page) =>
 	page.getByRole("navigation", { name: "Breadcrumb" });
 
+const hasChanges = (language = "en") =>
+	existsSync(`public/content/_changes/site.${language}.txt`);
+
+/**
+ * Holds the save request of the action on its way to the server.
+ * The returned function lets it through and waits for the response.
+ * The server gets it even if the browser aborted it in the meantime,
+ * as the server would still finish an aborted request (#8468).
+ */
+const holdSave = async (page: Page, action: () => Promise<void>) => {
+	const held = Promise.withResolvers<void>();
+	const released = Promise.withResolvers<void>();
+	const done = Promise.withResolvers<void>();
+
+	await page.route(
+		"**/changes/save*",
+		async (route) => {
+			held.resolve();
+			await released.promise;
+
+			const response = await route.fetch();
+			await route.fulfill({ response }).catch(() => {});
+			done.resolve();
+		},
+		{ times: 1 }
+	);
+
+	await action();
+	await held.promise;
+
+	return async () => {
+		released.resolve();
+		await done.promise;
+	};
+};
+
 /**
  * Opens the rename dialog from the title of the site view
  */
@@ -118,6 +154,19 @@ test.describe("content", () => {
 		await expect(text(page)).toHaveValue("Welcome to the **lab**");
 	});
 
+	test("publishes after a running save", async ({ page }) => {
+		const release = await holdSave(page, () => text(page).fill("Changed"));
+
+		await text(page).fill("Changed again");
+		await save(page).click();
+		await release();
+		await expect(save(page)).toBeHidden();
+
+		// the older save must not write its changes after the publish
+		expect(stored()).toContain("Text: Changed again");
+		expect(hasChanges()).toBe(false);
+	});
+
 	test("discards changes", async ({ page }) => {
 		await text(page).fill("Never saved");
 		await discard(page).click();
@@ -126,6 +175,20 @@ test.describe("content", () => {
 		await expect(text(page)).toHaveValue("");
 		await expect(save(page)).toBeHidden();
 		expect(stored()).not.toContain("Never saved");
+	});
+
+	test("discards after a running save", async ({ page }) => {
+		const release = await holdSave(page, () => text(page).fill("Changed"));
+
+		await discard(page).click();
+		await dialog(page).getByRole("button", { name: "Discard" }).click();
+		await release();
+		await expect(discard(page)).toBeHidden();
+
+		// the save must not write its changes after the discard
+		expect(hasChanges()).toBe(false);
+		await page.reload();
+		await expect(text(page)).toHaveValue("");
 	});
 
 	test("renames the site from the title", async ({ page }) => {
