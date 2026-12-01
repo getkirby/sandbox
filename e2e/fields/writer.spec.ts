@@ -124,8 +124,8 @@ test.describe("clear formatting", () => {
 		await write(page, "writer", "Kirby rocks");
 		await selectLeft(page, 5);
 		await format(page, "Italic");
-		await page.keyboard.press("Home");
-		await page.keyboard.press("Shift+End");
+		await page.keyboard.press("ControlOrMeta+ArrowLeft");
+		await page.keyboard.press("Shift+ControlOrMeta+ArrowRight");
 		await selectLeft(page, 6);
 		await format(page, "Bold");
 
