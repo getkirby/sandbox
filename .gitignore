@@ -16,3 +16,6 @@ public
 
 # custom environments
 environments/custom-*
+/test-results
+/node_modules
+/e2e
