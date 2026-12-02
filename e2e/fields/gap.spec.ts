@@ -32,6 +32,12 @@ test("contains nothing", async ({ page }) => {
 	await expect(page.locator(".k-gap-field").first()).toBeEmpty();
 });
 
+test("adds the name and type classes", async ({ page }) => {
+	await expect(field(page, "oneHalf1")).toContainClass(
+		"k-gap-field k-field-type-gap"
+	);
+});
+
 test("does not leak field props as HTML attributes", async ({ page }) => {
 	const element = page.locator(".k-gap-field").first();
 	await expect(element).toBeAttached();

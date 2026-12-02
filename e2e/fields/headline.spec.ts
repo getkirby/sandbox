@@ -40,3 +40,9 @@ test("aligns headlines by width", async ({ page }) => {
 	expect(half2!.width).toBeCloseTo(half1!.width, 0);
 	expect(half2!.x).toBeGreaterThan(half1!.x);
 });
+
+test("adds the name and type classes", async ({ page }) => {
+	await expect(page.locator(".k-field-name-label")).toContainClass(
+		"k-headline-field k-field-type-headline"
+	);
+});

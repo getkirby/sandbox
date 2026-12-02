@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, heading, tab, test } from "../fixtures.ts";
+import { expect, field, heading, tab, test } from "../fixtures.ts";
 
 const info = (page: Page, label: string) =>
 	page
@@ -80,6 +80,12 @@ test("arranges info boxes in columns", async ({ page }) => {
 	expect(second!.x).toBeGreaterThan(first!.x);
 	expect(second!.y).toBeCloseTo(first!.y, 0);
 	expect(second!.width).toBeCloseTo(first!.width, 0);
+});
+
+test("adds the name and type classes", async ({ page }) => {
+	await expect(field(page, "white")).toContainClass(
+		"k-info-field k-field-type-info"
+	);
 });
 
 test("does not leak field props as HTML attributes", async ({ page }) => {
