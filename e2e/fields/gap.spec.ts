@@ -36,9 +36,11 @@ test("does not leak field props as HTML attributes", async ({ page }) => {
 	const element = page.locator(".k-gap-field").first();
 	await expect(element).toBeAttached();
 
-	// props like `endpoints` or `form-data` must not
-	// end up as attributes, only the class is rendered
+	// props like `endpoints` or `form-data` must not end up
+	// as attributes, only those of the k-field and the class
 	expect(await element.evaluate((el) => el.getAttributeNames())).toEqual([
+		"data-disabled",
+		"data-translate",
 		"class"
 	]);
 });

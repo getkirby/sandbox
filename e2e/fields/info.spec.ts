@@ -1,10 +1,6 @@
 import type { Page } from "@playwright/test";
 import { expect, heading, tab, test } from "../fixtures.ts";
 
-/**
- * Info fields have no name class,
- * so they are found by their label
- */
 const info = (page: Page, label: string) =>
 	page
 		.locator(".k-info-field")
@@ -90,9 +86,11 @@ test("does not leak field props as HTML attributes", async ({ page }) => {
 	const element = page.locator(".k-info-field").first();
 	await expect(element).toBeAttached();
 
-	// props like `endpoints` or `form-data` must not
-	// end up as attributes, only the class is rendered
+	// props like `endpoints` or `form-data` must not end up
+	// as attributes, only those of the k-field and the class
 	expect(await element.evaluate((el) => el.getAttributeNames())).toEqual([
+		"data-disabled",
+		"data-translate",
 		"class"
 	]);
 });
