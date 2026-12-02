@@ -11,25 +11,29 @@ return [
 		]
 	],
 	'command' => function ($cli) {
-		$branches = [
+		// branches or tags to check out for each version
+		// (the kits only have release tags for Kirby 5)
+		$refs = [
 			'v5' => [
+				'.'                       => 'v5',
+				'kirby'                   => 'release/5.7.0',
+				'environments/demokit'    => '5.6.4',
+				'environments/plainkit'   => '5.6.4',
+				'environments/starterkit' => '5.6.4'
+			],
+			'v6' => [
 				'.'                       => 'main',
 				'kirby'                   => 'develop-minor',
 				'environments/demokit'    => 'main',
+				'environments/plainkit'   => 'main',
 				'environments/starterkit' => 'main'
-			],
-			'v6' => [
-				'.'                       => 'feat/v6',
-				'kirby'                   => 'v6/develop',
-				'environments/demokit'    => 'v6',
-				'environments/starterkit' => 'v6'
 			]
 		];
 
 		$version = $cli->argOrPrompt('version', 'Which version? (v5 or v6)');
 		$version = 'v' . ltrim(strtolower($version), 'v');
 
-		if (isset($branches[$version]) === false) {
+		if (isset($refs[$version]) === false) {
 			throw new Exception('Unknown version "' . $version . '". Use v5 or v6');
 		}
 
@@ -66,12 +70,25 @@ return [
 		$errors = [];
 		$todo   = [];
 
-		foreach ($branches[$version] as $repo => $branch) {
+		foreach ($refs[$version] as $repo => $ref) {
 			$name    = $repo === '.' ? 'sandbox' : $repo;
 			$current = $git($repo, 'branch --show-current')['output'][0] ?? '';
+			$tag     = $git(
+				repo: $repo,
+				args: 'rev-parse --verify --quiet ' . escapeshellarg('refs/tags/' . $ref . '^{commit}'),
+				check: false
+			);
+			$isTag   = $tag['code'] === 0;
 
-			if ($current === $branch) {
-				$cli->out($name . ' is already on ' . $branch);
+			if ($isTag === true) {
+				$head   = $git($repo, 'rev-parse HEAD')['output'][0];
+				$active = $current === '' && $head === $tag['output'][0];
+			} else {
+				$active = $current === $ref;
+			}
+
+			if ($active === true) {
+				$cli->out($name . ' is already on ' . $ref);
 				continue;
 			}
 
@@ -82,15 +99,27 @@ return [
 				continue;
 			}
 
-			$local  = $git($repo, 'rev-parse --verify --quiet ' . escapeshellarg('refs/heads/' . $branch), check: false)['code'] === 0;
-			$remote = $git($repo, 'rev-parse --verify --quiet ' . escapeshellarg('refs/remotes/origin/' . $branch), check: false)['code'] === 0;
-
-			if ($local === false && $remote === false) {
-				$errors[] = $name . ' has no branch ' . $branch;
+			if ($isTag === true) {
+				// tags are checked out as detached HEAD
+				$todo[$repo] = [
+					'checkout' => '--detach ' . escapeshellarg('refs/tags/' . $ref),
+					'ref'      => $ref
+				];
 				continue;
 			}
 
-			$todo[$repo] = $branch;
+			$local  = $git($repo, 'rev-parse --verify --quiet ' . escapeshellarg('refs/heads/' . $ref), check: false)['code'] === 0;
+			$remote = $git($repo, 'rev-parse --verify --quiet ' . escapeshellarg('refs/remotes/origin/' . $ref), check: false)['code'] === 0;
+
+			if ($local === false && $remote === false) {
+				$errors[] = $name . ' has no branch or tag ' . $ref;
+				continue;
+			}
+
+			$todo[$repo] = [
+				'checkout' => escapeshellarg($ref),
+				'ref'      => $ref
+			];
 		}
 
 		if ($errors !== []) {
@@ -104,9 +133,9 @@ return [
 		$kirbyHead = $git('kirby', 'rev-parse HEAD')['output'][0];
 
 		// switch all repos
-		foreach ($todo as $repo => $branch) {
-			$git($repo, 'checkout ' . escapeshellarg($branch));
-			$cli->out(($repo === '.' ? 'sandbox' : $repo) . ' → ' . $branch);
+		foreach ($todo as $repo => $target) {
+			$git($repo, 'checkout ' . $target['checkout']);
+			$cli->out(($repo === '.' ? 'sandbox' : $repo) . ' → ' . $target['ref']);
 		}
 
 		// the running dev server belongs to the previous version,
