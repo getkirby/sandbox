@@ -1,6 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import {
+	dialog,
+	dropdown,
 	expect,
 	heading,
 	isolatedSession,
@@ -36,6 +38,8 @@ test.describe("configured buttons", () => {
 			  - link "Preview"
 			  - link "Stats"
 			  - button "Praise"
+			  - button "Sync"
+			  - button "Actions"
 			  - button "Settings"
 		`);
 	});
@@ -111,6 +115,79 @@ test.describe("configured buttons", () => {
 			const alert = page.waitForEvent("dialog");
 			await applause.click();
 			expect((await alert).message()).toBe("👏 Awesome job!");
+		});
+	});
+
+	test.describe("request buttons", () => {
+		const notification = (page: Page) => page.locator(".k-panel-notification");
+
+		const option = (page: Page, name: string) =>
+			dropdown(page).getByRole("button", { exact: true, name });
+
+		test("sends the request of a button", async ({ page }) => {
+			const sync = button(page, "Sync");
+			const request = page.waitForRequest(/\/panel\/button-requests\//);
+
+			await sync.click();
+
+			// the request URL template is resolved with the page id
+			expect((await request).method()).toBe("POST");
+			expect(new URL((await request).url()).pathname).toBe(
+				"/panel/button-requests/message/other/view-buttons"
+			);
+
+			// the icon turns into a loader while the request runs
+			await expect(sync).toHaveAttribute("aria-busy", "true");
+			await expect(sync.locator(".k-icon")).toHaveAttribute(
+				"data-type",
+				"loader"
+			);
+
+			await expect(notification(page)).toHaveText("Synced other/view-buttons");
+			await expect(sync).not.toHaveAttribute("aria-busy");
+			await expect(sync.locator(".k-icon")).toHaveAttribute(
+				"data-type",
+				"refresh"
+			);
+		});
+
+		test("keeps the dropdown open while an option sends its request", async ({
+			page
+		}) => {
+			await button(page, "Actions").click();
+			await option(page, "Sync").click();
+
+			await expect(option(page, "Sync")).toHaveAttribute("aria-busy", "true");
+			await expect(dropdown(page)).toBeVisible();
+
+			// the dropdown closes once the request succeeded
+			await expect(notification(page)).toHaveText("Synced dropdown");
+			await expect(page.locator("dialog[open]")).toHaveCount(0);
+		});
+
+		test("sends the request method of an option", async ({ page }) => {
+			await button(page, "Actions").click();
+
+			const request = page.waitForRequest(/\/panel\/button-requests\//);
+			await option(page, "Delete").click();
+
+			expect((await request).method()).toBe("DELETE");
+			await expect(notification(page)).toHaveText("Deleted via DELETE");
+		});
+
+		test.describe("failing requests", () => {
+			test.use({
+				ignoreErrors: [/status of 500|This request failed on purpose/]
+			});
+
+			test("shows the error of a failing request", async ({ page }) => {
+				await button(page, "Actions").click();
+				await option(page, "Failing").click();
+
+				await expect(dialog(page)).toContainText(
+					"This request failed on purpose"
+				);
+			});
 		});
 	});
 });

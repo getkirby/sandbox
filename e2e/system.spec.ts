@@ -8,6 +8,7 @@ const version: string = JSON.parse(
 
 const plugins = [
 	"getkirby/sandbox",
+	"plugins/button-requests",
 	"plugins/custom-file-preview",
 	"plugins/custom-license-status",
 	"plugins/custom-panel-components",
