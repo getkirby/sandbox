@@ -31,6 +31,14 @@ tabs:
                 type: text
               text:
                 type: writer
+      preview:
+        type: blocks
+        fieldsets:
+          custom:
+            name: Custom
+            fields:
+              text:
+                type: text
 
   defaults:
     fields:

@@ -1,6 +1,7 @@
 import type { Page } from "@playwright/test";
 import {
 	dialog,
+	drawer,
 	dropdown,
 	expect,
 	expectWidths,
@@ -290,6 +291,76 @@ test("deletes blocks", async ({ page }) => {
 	await expect(
 		field(page, "blocks").getByRole("button", { name: "No blocks yet" })
 	).toBeVisible();
+});
+
+test.describe("closing the drawer by clicking the backdrop", () => {
+	/**
+	 * Clicks the backdrop next to the drawer with a pause
+	 * between pressing and releasing the mouse button like a
+	 * real click: the drawer closes on mousedown and the
+	 * mouseup lands on the view below the closed drawer
+	 */
+	const backdrop = async (page: Page) => {
+		const box = await drawer(page).boundingBox();
+
+		await page.mouse.move(box!.x / 2, box!.y + box!.height / 2);
+		await page.mouse.down();
+		await expect(drawer(page)).toHaveCount(0);
+		await page.mouse.up();
+	};
+
+	test("keeps a block with a text preview selected", async ({ page }) => {
+		// adding the only block type opens its drawer right away
+		await add(page, "preview");
+		await expect(drawer(page)).toBeVisible();
+		await page.keyboard.press("Escape");
+		await expect(drawer(page)).toHaveCount(0);
+
+		const block = blocks(page, "preview").first();
+		await block.dblclick();
+		await expect(drawer(page)).toBeVisible();
+
+		await backdrop(page);
+
+		await expect(block).toBeFocused();
+		await expect(block).toHaveAttribute("data-selected", "true");
+		await expect(options(page, "preview", 0)).toBeVisible();
+
+		await block.click();
+		await expect(block).toHaveAttribute("data-selected", "true");
+		await expect(options(page, "preview", 0)).toBeVisible();
+	});
+
+	test("keeps a text block selected", async ({ page }) => {
+		await add(page, "blocks", "Text");
+		await write(page, "blocks", "Hello");
+
+		await options(page, "blocks", 0)
+			.getByRole("button", { name: "Edit" })
+			.click();
+		await expect(drawer(page)).toBeVisible();
+
+		await backdrop(page);
+
+		const block = blocks(page, "blocks").first();
+		await expect(block).toHaveAttribute("data-selected", "true");
+
+		await block.locator(".ProseMirror").click();
+		await expect(block).toHaveAttribute("data-selected", "true");
+		await expect(options(page, "blocks", 0)).toBeVisible();
+	});
+
+	test("still deselects blocks on a click outside", async ({ page }) => {
+		await add(page, "preview");
+		await backdrop(page);
+
+		const block = blocks(page, "preview").first();
+		await expect(block).toHaveAttribute("data-selected", "true");
+
+		await heading(page, "Blocks", 1).click();
+		await expect(block).toHaveAttribute("data-selected", "false");
+		await expect(options(page, "preview", 0)).toHaveCount(0);
+	});
 });
 
 test("disables the field", async ({ page }) => {
