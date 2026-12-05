@@ -335,6 +335,24 @@ test.describe("marks", () => {
 			"<p><mark>Kirby</mark></p>"
 		);
 	});
+
+	test("keeps email links without the email mark", async ({ page }) => {
+		const link = editor(page, "linkWithoutEmail").locator(
+			"a[href='mailto:mail@example.com']"
+		);
+
+		await expect(link).toHaveText("us");
+
+		// editing the field must not drop the stored link
+		await editor(page, "linkWithoutEmail").click();
+		await selectAll(page);
+		await page.keyboard.press("ArrowRight");
+		await page.keyboard.type("!");
+
+		await expect(value(page, "linkWithoutEmail")).toHaveValue(
+			'<p>Write to <a href="mailto:mail@example.com">us</a>!</p>'
+		);
+	});
 });
 
 test.describe("validation", () => {

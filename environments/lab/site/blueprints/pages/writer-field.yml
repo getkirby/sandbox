@@ -165,6 +165,14 @@ tabs:
           - highlight
         toolbar:
           inline: false
+      linkWithoutEmail:
+        label: Link without Email
+        type: writer
+        nodes: false
+        marks:
+          - link
+        toolbar:
+          inline: false
 
   validation:
     fields:

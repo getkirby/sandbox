@@ -6,4 +6,8 @@ Disabledwithvalue: <p>This is a value</p>
 
 ----
 
+Linkwithoutemail: <p>Write to <a href="mailto:mail@example.com">us</a></p>
+
+----
+
 Uuid: KvP81EDVm8BElGhT
