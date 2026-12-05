@@ -1,6 +1,6 @@
 import { rmSync } from "node:fs";
 import type { Page } from "@playwright/test";
-import { expect, heading, test } from "./fixtures.ts";
+import { expect, field, heading, test } from "./fixtures.ts";
 
 // all tests start logged out
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -177,4 +177,48 @@ test("logs out", async ({ page }) => {
 	// the session is gone
 	await page.goto("/panel/users");
 	await expect(page).toHaveURL(/\/panel\/login/);
+});
+
+test("releases the content lock when logging out", async ({
+	changes,
+	page,
+	session
+}) => {
+	const view = "/panel/pages/fields+text?language=en";
+	const editor = await session("editor@getkirby.com");
+
+	/**
+	 * Returns the view props, as the editor gets them
+	 */
+	const props = async () => {
+		const response = await editor.get(`${view}&_json=true`);
+		expect(response.ok()).toBe(true);
+		return (await response.json()).view.props;
+	};
+
+	await submit(page).click();
+	await expect(page).toHaveURL(/\/panel\/site$/);
+
+	// unsaved changes lock the page for other users
+	await page.goto(view);
+	await field(page, "text").locator("input").fill("Changed");
+	await changes.settled();
+	expect((await props()).lock.isLocked).toBe(true);
+
+	await page
+		.getByRole("navigation", { name: "Menu" })
+		.getByRole("link", { name: "Log out" })
+		.click();
+	await expect(page).toHaveURL(/\/panel\/login/);
+
+	// other users can edit the page right away,
+	// while the changes are kept
+	const { lock, versions } = await props();
+	expect(lock.isLocked).toBe(false);
+	expect(versions.changes.text).toBe("Changed");
+
+	// the admin logs back in, so that the `changes`
+	// fixture can discard the changes again
+	await submit(page).click();
+	await expect(page).not.toHaveURL(/\/panel\/login/);
 });
