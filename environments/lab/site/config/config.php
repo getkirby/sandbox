@@ -93,6 +93,9 @@ return [
 		]
 	],
 	'updates' => [
+		// the e2e tests must not depend on the
+		// live update data from getkirby.com
+		'kirby'   => false,
 		'plugins' => [
 			'plugins/*' => false
 		]
