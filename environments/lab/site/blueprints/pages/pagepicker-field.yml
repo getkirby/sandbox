@@ -49,6 +49,11 @@ tabs:
         type: pagepicker
         picker:
           layout: cards
+      pickerLimit:
+        type: pagepicker
+        query: page("fields").children
+        picker:
+          limit: 2
       pickerSizeLarge:
         type: pagepicker
         picker:
