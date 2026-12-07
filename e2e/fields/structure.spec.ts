@@ -203,6 +203,36 @@ test("sorts rows by the configured field", async ({ changes, page }) => {
 	).toHaveText(["Apple", "Banana"]);
 });
 
+test("shows row numbers and the sort handle on hover", async ({ page }) => {
+	await add(page, "simple", "First");
+	await add(page, "simple", "Second");
+
+	const table = field(page, "simple").locator("table");
+	const row = table.locator("tbody tr").first();
+	const index = row.locator(".k-table-index");
+	const handle = row.locator(".k-sort-handle");
+
+	await expect(table.locator("thead .k-table-index-column")).toHaveText("#");
+	await expect(table.locator("tbody .k-table-index")).toHaveText(["1", "2"]);
+	await expect(handle).toBeHidden();
+
+	await row.hover();
+	await expect(index).toBeHidden();
+	await expect(handle).toBeVisible();
+});
+
+test("shows row numbers without sort handle", async ({ page }) => {
+	await tab(page, "Sorting");
+	await add(page, "notSortable", "First");
+	await add(page, "notSortable", "Second");
+
+	const row = field(page, "notSortable").locator("tbody tr").first();
+
+	await row.hover();
+	await expect(row.locator(".k-table-index")).toHaveText("1");
+	await expect(row.locator(".k-sort-handle")).toHaveCount(0);
+});
+
 test.describe("validation", () => {
 	test.beforeEach(async ({ page }) => {
 		await tab(page, "Validation");
