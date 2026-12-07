@@ -5,3 +5,14 @@ fields:
     label: Text
     type: text
     help: Open the preview, change, discard or save this field. Every preview mode must always show the current content.
+  pages:
+    label: Pages
+    type: pagepicker
+    help: Page links open the preview form of the linked page.
+  users:
+    label: Users
+    type: userpicker
+    help: User links open the user view.
+  children:
+    label: Children
+    type: pagelist

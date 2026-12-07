@@ -177,6 +177,76 @@ test.describe("form mode", () => {
 	});
 });
 
+test.describe("form mode links", () => {
+	/**
+	 * Returns the link of the item with the given title in a field
+	 */
+	const link = (page: Page, field: string, title: string) =>
+		page
+			.locator(`.k-preview-form .k-field-name-${field}`)
+			.locator(".k-item-title")
+			.getByRole("link", { exact: true, name: title });
+
+	test.beforeEach(async ({ page }) => {
+		await open(page, "form");
+		await expect(text(page, "changes")).toHaveText("Original");
+	});
+
+	test("opens the preview form of a linked page", async ({ page }) => {
+		await link(page, "pages", "Linked").click();
+
+		await expect(page).toHaveURL(
+			/\/panel\/pages\/other\+preview\+linked\/preview\/form$/
+		);
+		await expect(headline(page, "changes")).toHaveText("Linked");
+		await expect(text(page, "changes")).toHaveText("Linked");
+		await expect(page.locator(".k-preview-form")).toBeVisible();
+	});
+
+	test("opens the preview form of a page in a page list", async ({ page }) => {
+		await link(page, "children", "Linked").click();
+
+		await expect(page).toHaveURL(
+			/\/panel\/pages\/other\+preview\+linked\/preview\/form$/
+		);
+		await expect(headline(page, "changes")).toHaveText("Linked");
+	});
+
+	test("opens the page view in a new tab with a modifier key", async ({
+		context,
+		page
+	}) => {
+		const tab = context.waitForEvent("page");
+		await link(page, "pages", "Linked").click({ modifiers: ["ControlOrMeta"] });
+
+		await expect(await tab).toHaveURL(
+			/\/panel\/pages\/other\+preview\+linked$/
+		);
+		await expect(page).toHaveURL(/\/other\+preview\/preview\/form$/);
+	});
+
+	test("keeps opening the preview form after navigating", async ({ page }) => {
+		await link(page, "pages", "Linked").click();
+		await expect(headline(page, "changes")).toHaveText("Linked");
+
+		// the form of the linked page renders new field
+		// components, which must handle page links as well
+		await page.goBack();
+		await expect(page).toHaveURL(/\/other\+preview\/preview\/form$/);
+		await expect(headline(page, "changes")).toHaveText("Preview");
+
+		await link(page, "pages", "Linked").click();
+		await expect(page).toHaveURL(/\/other\+preview\+linked\/preview\/form$/);
+	});
+
+	test("opens the user view for a linked user", async ({ page }) => {
+		await link(page, "users", "editor").click();
+
+		await expect(page).toHaveURL(/\/panel\/users\/[^/]+$/);
+		await expect(page.locator(".k-preview-form")).toHaveCount(0);
+	});
+});
+
 test.describe("switching modes", () => {
 	test("updates after discarding changes in another mode", async ({
 		changes,
