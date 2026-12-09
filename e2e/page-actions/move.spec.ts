@@ -58,9 +58,8 @@ test("moves the page to another parent", async ({ page }) => {
 
 	expect(exists("5_page-to-move")).toBe(false);
 
-	// the page keeps its sorting number in the new parent
-	// (see issues/move-keeps-sorting-number.md)
-	expect(exists("allowed-move-target/5_page-to-move")).toBe(true);
+	// the page is appended to the listed pages of the new parent
+	expect(exists("allowed-move-target/1_page-to-move")).toBe(true);
 });
 
 test("keeps the content when moving", async ({ page }) => {
