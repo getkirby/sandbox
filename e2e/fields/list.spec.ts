@@ -73,6 +73,17 @@ test("converts to an ordered list", async ({ changes, page }) => {
 	);
 });
 
+test("creates an ordered list with an input rule", async ({
+	changes,
+	page
+}) => {
+	await write(page, "list", "1. One", "Two");
+
+	expect((await changes.saved()).list).toBe(
+		"<ol><li>One</li><li>Two</li></ol>"
+	);
+});
+
 test("disables the field", async ({ page }) => {
 	await expect(editor(page, "disabled")).toHaveAttribute(
 		"contenteditable",
