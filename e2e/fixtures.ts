@@ -1,4 +1,5 @@
 import { cpSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { dirname, relative } from "node:path";
 import {
 	type APIRequestContext,
 	test as base,
@@ -23,6 +24,7 @@ type Fixtures = {
 	errors: string[];
 	idle: () => Promise<void>;
 	ignoreErrors: RegExp[];
+	lab: (tab?: string) => Promise<void>;
 	session: (email?: string) => Promise<APIRequestContext>;
 };
 
@@ -209,6 +211,19 @@ export const test = base.extend<Fixtures>({
 	ignoreErrors: [[], { option: true }],
 
 	/**
+	 * Opens the Panel lab example in the folder of the spec
+	 * (`kirby/panel/lab/…`) or one of the example's tabs
+	 */
+	lab: async ({ page }, use, testInfo) => {
+		const example = relative(testInfo.project.testDir, dirname(testInfo.file));
+
+		await use(async (tab) => {
+			const path = tab === undefined ? example : `${example}/${tab}`;
+			await page.goto(`/panel/lab/${path}`);
+		});
+	},
+
+	/**
 	 * Creates an API request context with its own session,
 	 * signed in as the given user (or signed out without email).
 	 * All contexts are disposed after the test.
@@ -275,6 +290,14 @@ export const drawer = (page: Page) => page.locator(".k-drawer");
  * (dropdowns are rendered as native `<dialog>` elements)
  */
 export const dropdown = (page: Page) => page.locator("dialog[open]").last();
+
+/**
+ * Returns an example of the current lab page by its label
+ */
+export const example = (page: Page, label: string) =>
+	page
+		.locator(".k-lab-example")
+		.filter({ has: page.getByRole("heading", { exact: true, name: label }) });
 
 /**
  * Checks that the `oneHalf*`, `oneThird*` and `oneQuarter*`

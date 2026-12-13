@@ -1,0 +1,12 @@
+{
+	"compilerOptions": {
+		"allowImportingTsExtensions": true,
+		"module": "preserve",
+		"noEmit": true,
+		"paths": {
+			"@sandbox": ["./e2e/fixtures.ts"]
+		},
+		"target": "esnext"
+	},
+	"include": ["e2e", "kirby/panel/lab/**/*.e2e.ts", "playwright.config.ts"]
+}
