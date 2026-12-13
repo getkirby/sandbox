@@ -6,7 +6,8 @@
 		"paths": {
 			"@sandbox": ["./e2e/fixtures.ts"]
 		},
-		"target": "esnext"
+		"target": "esnext",
+		"types": ["node"]
 	},
 	"include": ["e2e", "kirby/panel/lab/**/*.e2e.ts", "playwright.config.ts"]
 }
