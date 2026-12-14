@@ -166,10 +166,10 @@ return [
 
 		if ($lock['code'] !== 0) {
 			$cli->out('Installing panel dependencies …');
-			passthru('cd ' . escapeshellarg($root . '/kirby/panel') . ' && npm i', $code);
+			passthru('cd ' . escapeshellarg($root . '/kirby/panel') . ' && npm ci', $code);
 
 			if ($code !== 0) {
-				throw new Exception('npm i failed in kirby/panel');
+				throw new Exception('npm ci failed in kirby/panel');
 			}
 		}
 

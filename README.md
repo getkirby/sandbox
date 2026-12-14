@@ -16,7 +16,7 @@ git submodule update --init --recursive
 
 # get the Panel up and running
 cd kirby/panel
-npm i
+npm ci
 npm run dev
 ```
 
@@ -68,7 +68,7 @@ kirby sandbox:switch v6
 kirby sandbox:switch v5
 ```
 
-This checks out the matching branches or tags of the sandbox (`v5`/`main`), the kirby submodule (`release/5.7.0`/`develop-minor`), the demokit, the plainkit and the starterkit (tag `5.6.4`/`main`), installs the lab environment, always removes `kirby/panel/.vite-running` and runs `npm i` in `kirby/panel` if the panel dependencies changed. Restart `npm run dev` afterwards. All affected repos need to be free of uncommitted changes.
+This checks out the matching branches or tags of the sandbox (`v5`/`main`), the kirby submodule (`release/5.7.0`/`develop-minor`), the demokit, the plainkit and the starterkit (tag `5.6.4`/`main`), installs the lab environment, always removes `kirby/panel/.vite-running` and runs `npm ci` in `kirby/panel` if the panel dependencies changed. Restart `npm run dev` afterwards. All affected repos need to be free of uncommitted changes.
 
 > [!CAUTION]
 > Reinstalling the environment will delete all unstored content, accounts and sessions in your sandbox.
