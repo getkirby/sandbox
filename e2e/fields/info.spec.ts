@@ -82,6 +82,34 @@ test("arranges info boxes in columns", async ({ page }) => {
 	expect(second!.width).toBeCloseTo(first!.width, 0);
 });
 
+test("moves to an anchor within the view", async ({ page }) => {
+	await tab(page, "Anchors");
+	await page.getByRole("link", { name: "Bare anchor" }).click();
+
+	await expect(page).toHaveURL(/\/fields\+info\?tab=anchors#anchor-target$/);
+	await expect(page.locator("#anchor-target")).toBeInViewport();
+});
+
+test("goes back from an anchor within the view", async ({ page }) => {
+	await tab(page, "Anchors");
+	await page.getByRole("link", { name: "Bare anchor" }).click();
+	await expect(page.locator("#anchor-target")).toBeInViewport();
+
+	await page.goBack();
+
+	await expect(page).toHaveURL(/\/fields\+info\?tab=anchors$/);
+	await expect(
+		page.getByRole("link", { name: "Bare anchor" })
+	).toBeInViewport();
+});
+
+test("scrolls to the anchor of a direct link", async ({ page }) => {
+	await page.goto("/panel/pages/fields+info?tab=anchors#anchor-target");
+
+	await expect(page).toHaveURL(/\/fields\+info\?tab=anchors#anchor-target$/);
+	await expect(page.locator("#anchor-target")).toBeInViewport();
+});
+
 test("adds the name and type classes", async ({ page }) => {
 	await expect(field(page, "white")).toContainClass(
 		"k-info-field k-field-type-info"

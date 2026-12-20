@@ -218,3 +218,17 @@ tabs:
         text: This is some test text
         icon: heart
         theme: positive
+
+  anchors:
+    fields:
+      anchorLinks:
+        type: info
+        text: <a href="#anchor-target">Bare anchor</a>
+
+      anchorSpacer:
+        type: info
+        text: '<div style="height: 3000px"></div>'
+
+      anchorTarget:
+        type: info
+        text: <p id="anchor-target">Anchor target</p>
