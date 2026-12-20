@@ -70,6 +70,27 @@ test("shows the inline toolbar for selections", async ({ page }) => {
 	`);
 });
 
+test("keeps the inline toolbar for selections that end outside", async ({
+	page
+}) => {
+	await write(page, "writer", "Kirby rocks");
+
+	// drag from the start of the text to the right of the field,
+	// the browser then sends the click to an element outside
+	const text = await editor(page, "writer").locator("p").boundingBox();
+	const box = await field(page, "writer").boundingBox();
+	const y = text!.y + text!.height / 2;
+
+	await page.mouse.move(text!.x + 1, y);
+	await page.mouse.down();
+	await page.mouse.move(box!.x + box!.width + 10, y, { steps: 10 });
+	await page.mouse.up();
+
+	const selection = () => page.evaluate(() => getSelection()?.toString());
+	await expect.poll(selection).toBe("Kirby rocks");
+	await expect(toolbar(page, "writer")).toBeVisible();
+});
+
 test("formats the selected text", async ({ page }) => {
 	await write(page, "writer", "Kirby rocks");
 	await selectAll(page);
