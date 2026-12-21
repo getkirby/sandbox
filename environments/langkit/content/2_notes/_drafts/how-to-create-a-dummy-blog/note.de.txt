@@ -1,0 +1,5 @@
+Title: Wie man einen Dummy-Blog erstellt
+
+----
+
+Slug: wie-man-einen-dummy-blog-erstellt

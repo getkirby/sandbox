@@ -1,0 +1,13 @@
+Title: Ozean
+
+----
+
+Headline: Ozeane sind ziemlich schön
+
+----
+
+Subheadline: Blau mit vielen Fischen
+
+----
+
+Slug: ozean

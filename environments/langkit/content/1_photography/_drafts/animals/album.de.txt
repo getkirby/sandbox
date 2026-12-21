@@ -1,0 +1,13 @@
+Title: Tiere
+
+----
+
+Headline: Tiere als Anführer
+
+----
+
+Description: Was sagt der Fuchs?
+
+----
+
+Slug: tiere

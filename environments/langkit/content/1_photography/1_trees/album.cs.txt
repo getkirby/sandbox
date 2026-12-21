@@ -1,0 +1,9 @@
+Title: Stromy
+
+----
+
+Subheadline: Naši přátelé s listím
+
+----
+
+Slug: stromy

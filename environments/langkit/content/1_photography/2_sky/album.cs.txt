@@ -1,0 +1,9 @@
+Title: Obloha
+
+----
+
+Subheadline: Hvězdy, vesmír a tak dále
+
+----
+
+Slug: obloha

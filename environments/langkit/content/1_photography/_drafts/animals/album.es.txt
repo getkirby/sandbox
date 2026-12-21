@@ -1,0 +1,13 @@
+Title: Animales
+
+----
+
+Headline: Animales como líderes
+
+----
+
+Description: ¿Qué dice el zorro?
+
+----
+
+Slug: animales

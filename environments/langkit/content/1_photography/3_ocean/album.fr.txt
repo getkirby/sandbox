@@ -1,0 +1,13 @@
+Title: Océan
+
+----
+
+Headline: Les océans sont plutôt jolis
+
+----
+
+Subheadline: Bleu avec beaucoup de poissons
+
+----
+
+Slug: ocean

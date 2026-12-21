@@ -1,0 +1,9 @@
+Title: Úvod
+
+----
+
+Headline: Vítejte ve Starterkitu Kirby
+
+----
+
+Subheadline: Plně zdokumentovaný ukázkový projekt

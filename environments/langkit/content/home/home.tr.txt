@@ -1,0 +1,9 @@
+Title: Ana sayfa
+
+----
+
+Headline: Kirby Starterkit'e hoş geldiniz
+
+----
+
+Subheadline: Tamamen belgelenmiş örnek bir proje

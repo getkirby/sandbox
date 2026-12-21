@@ -1,0 +1,9 @@
+Title: Wüste
+
+----
+
+Subheadline: Es ist ziemlich heiß
+
+----
+
+Slug: wueste

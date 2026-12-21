@@ -1,0 +1,9 @@
+Title: Planten
+
+----
+
+Subheadline: Vooral groen
+
+----
+
+Slug: planten

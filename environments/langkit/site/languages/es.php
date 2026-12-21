@@ -8,6 +8,7 @@ return [
         'LC_ALL' => 'es_ES'
     ],
     'name' => 'Español',
+	'status' => 'draft',
     'translations' => [
 
     ],

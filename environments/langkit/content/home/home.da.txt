@@ -1,0 +1,9 @@
+Title: Forside
+
+----
+
+Headline: Velkommen til Kirbys Starterkit
+
+----
+
+Subheadline: Et fuldt dokumenteret eksempelprojekt

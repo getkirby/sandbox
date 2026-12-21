@@ -1,0 +1,13 @@
+Title: Océano
+
+----
+
+Headline: Los océanos son bastante bonitos
+
+----
+
+Subheadline: Azul y con muchos peces
+
+----
+
+Slug: oceano

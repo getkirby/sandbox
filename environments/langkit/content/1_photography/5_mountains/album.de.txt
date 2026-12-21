@@ -1,0 +1,13 @@
+Title: Berge
+
+----
+
+Headline: Berge
+
+----
+
+Subheadline: Wo kommen sie her?
+
+----
+
+Slug: berge

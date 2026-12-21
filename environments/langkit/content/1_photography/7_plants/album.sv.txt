@@ -1,0 +1,9 @@
+Title: Växter
+
+----
+
+Subheadline: Mestadels grönt
+
+----
+
+Slug: vaxter

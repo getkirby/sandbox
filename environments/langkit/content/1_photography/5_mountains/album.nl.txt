@@ -1,0 +1,13 @@
+Title: Bergen
+
+----
+
+Headline: Bergen
+
+----
+
+Subheadline: Waar komen ze vandaan?
+
+----
+
+Slug: bergen

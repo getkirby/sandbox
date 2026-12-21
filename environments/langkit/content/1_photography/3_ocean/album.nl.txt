@@ -1,0 +1,13 @@
+Title: Oceaan
+
+----
+
+Headline: Oceanen zijn best mooi
+
+----
+
+Subheadline: Blauw met veel vissen
+
+----
+
+Slug: oceaan

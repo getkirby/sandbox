@@ -1,0 +1,9 @@
+Title: Bomen
+
+----
+
+Subheadline: Onze vrienden met bladeren
+
+----
+
+Slug: bomen

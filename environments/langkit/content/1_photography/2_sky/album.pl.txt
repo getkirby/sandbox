@@ -1,0 +1,9 @@
+Title: Niebo
+
+----
+
+Subheadline: Gwiazdy, wszechświat i tak dalej
+
+----
+
+Slug: niebo
