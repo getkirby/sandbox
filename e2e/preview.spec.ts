@@ -239,6 +239,29 @@ test.describe("form mode links", () => {
 		await expect(page).toHaveURL(/\/other\+preview\+linked\/preview\/form$/);
 	});
 
+	test("keeps a pinned browser on its page", async ({ changes, page }) => {
+		const iframe = browser(page, "changes").locator(
+			".k-preview-browser-iframe.is-active"
+		);
+
+		await page.getByRole("switch", { name: "Toggle whether preview" }).click();
+		await link(page, "children", "Linked").click();
+
+		await expect(page).toHaveURL(/\/other\+preview\+linked\/preview\/form/);
+		await expect(headline(page, "changes")).toHaveText("Preview");
+
+		// the address bar gets the page URL without the preview token
+		const url = new URL(page.url());
+		expect(url.searchParams.get("browser")).toMatch(/\/other\/preview$/);
+
+		// editing the linked page reloads the browser
+		await textbox(page, "text").fill("Edited");
+		await changes.settled();
+
+		await expect(iframe).toHaveAttribute("src", /_reload=/);
+		await expect(headline(page, "changes")).toHaveText("Preview");
+	});
+
 	test("opens the user view for a linked user", async ({ page }) => {
 		await link(page, "users", "editor").click();
 
