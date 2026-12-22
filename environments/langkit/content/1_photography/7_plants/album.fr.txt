@@ -2,7 +2,23 @@ Title: Plantes
 
 ----
 
+Cover: - file://ta7NGtnZzvMSzTEF
+
+----
+
+Headline:
+
+----
+
 Subheadline: Surtout du vert
+
+----
+
+Text: <p>C'était un projet très spécial. Les plantes sont sympathiques et plutôt belles. Nulla vitae elit libero, a pharetra augue. Donec ullamcorper nulla non metus auctor fringilla.</p><p>Etiam porta sem malesuada magna mollis euismod. Etiam porta sem malesuada magna mollis euismod. Curabitur blandit tempus porttitor. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Nulla vitae elit libero, a pharetra augue.</p>
+
+----
+
+Tags: plantes
 
 ----
 

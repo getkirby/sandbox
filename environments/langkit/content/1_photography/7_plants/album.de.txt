@@ -2,7 +2,23 @@ Title: Pflanzen
 
 ----
 
+Cover: - file://ta7NGtnZzvMSzTEF
+
+----
+
+Headline:
+
+----
+
 Subheadline: Meistens grün
+
+----
+
+Text: <p>Das war ein ganz besonderes Projekt. Pflanzen sind nett und ziemlich schön. Nulla vitae elit libero, a pharetra augue. Donec ullamcorper nulla non metus auctor fringilla.</p><p>Etiam porta sem malesuada magna mollis euismod. Etiam porta sem malesuada magna mollis euismod. Curabitur blandit tempus porttitor. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Nulla vitae elit libero, a pharetra augue.</p>
+
+----
+
+Tags: Pflanzen
 
 ----
 

@@ -8,6 +8,7 @@ return [
         'LC_ALL' => 'cs_CZ'
     ],
     'name' => 'Čeština',
+    'status' => 'unlisted',
     'translations' => [
 
     ],

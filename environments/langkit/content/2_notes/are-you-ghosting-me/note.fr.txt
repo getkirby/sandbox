@@ -2,4 +2,28 @@ Title: Tu m'ignores ?
 
 ----
 
+Text:
+
+----
+
+Cover: []
+
+----
+
+Date:
+
+----
+
+Author: []
+
+----
+
+Tags:
+
+----
+
+Subheading:
+
+----
+
 Slug: tu-m-ignores

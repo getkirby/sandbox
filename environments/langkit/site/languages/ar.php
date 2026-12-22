@@ -8,6 +8,7 @@ return [
         'LC_ALL' => 'ar_SA'
     ],
     'name' => 'العربية',
+    'status' => 'unlisted',
     'translations' => [
 
     ],

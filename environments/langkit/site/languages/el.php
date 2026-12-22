@@ -8,6 +8,7 @@ return [
         'LC_ALL' => 'el_GR'
     ],
     'name' => 'Ελληνικά',
+    'status' => 'unlisted',
     'translations' => [
 
     ],

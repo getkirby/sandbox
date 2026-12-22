@@ -2,4 +2,28 @@ Title: J'ai besoin que quelqu'un relise ceci !
 
 ----
 
+Text:
+
+----
+
+Cover: []
+
+----
+
+Date:
+
+----
+
+Author: []
+
+----
+
+Tags:
+
+----
+
+Subheading:
+
+----
+
 Slug: j-ai-besoin-que-quelqu-un-relise-ceci

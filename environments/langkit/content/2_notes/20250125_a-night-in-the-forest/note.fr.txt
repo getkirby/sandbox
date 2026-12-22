@@ -2,6 +2,26 @@ Title: Une nuit dans la forêt
 
 ----
 
+Text: [{"content":{"text":"<p>Loin, très loin, derrière les montagnes de mots, loin des pays de Voyellie et de Consonnie, vivent les faux-textes. Ils habitent à l'écart, à Lettreville, sur la côte de la Sémantique, un grand océan de langues. Une petite rivière nommée Duden traverse leur village et lui fournit les règles nécessaires. C'est un pays paradisiaque, où des morceaux de phrases rôtis vous tombent dans la bouche. Même la toute-puissante Ponctuation n'a aucun pouvoir sur les faux-textes, une vie presque sans orthographe. Un jour pourtant, une petite ligne de faux-texte du nom de Lorem Ipsum décida de partir pour le vaste monde de la Grammaire.</p><p>Le Grand Oxmox le lui déconseilla, car il y avait là-bas des milliers de méchantes virgules, de points d'interrogation sauvages et de points-virgules sournois, mais le petit faux-texte n'écouta pas. Il emballa ses sept capitales, glissa son initiale dans sa ceinture et se mit en route. Lorsqu'il atteignit les premières collines des monts Italiques, il jeta un dernier regard sur l'horizon de Lettreville, sa ville natale, sur le grand titre d'Alphabourg et sur le sous-titre de sa propre rue, l'allée des Lignes. Mélancolique, une question rhétorique coula sur sa joue, puis il reprit son chemin. En route, il rencontra une copie.</p><p>La copie avertit le petit faux-texte que, là d'où elle venait, elle avait été réécrite mille fois, que tout ce qui restait de son origine était le mot \"et\", et qu'il ferait mieux de faire demi-tour et de rentrer dans son pays, en sécurité. Mais rien de ce que disait la copie ne put le convaincre, et il ne fallut pas longtemps avant que des rédacteurs perfides lui tendent une embuscade, l'enivrent de slogans et de belles paroles et le traînent dans leur agence, où ils l'exploitèrent encore et encore pour leurs projets. Et s'il n'a pas été réécrit, ils l'utilisent encore aujourd'hui. Loin, très loin, derrière les montagnes de mots, loin des pays de Voyellie et de Consonnie, vivent les faux-textes. Ils habitent à l'écart, à Lettreville, sur la côte de la Sémantique, un grand océan de langues.</p><p>Une petite rivière nommée Duden traverse leur village et lui fournit les règles nécessaires. C'est un pays paradisiaque, où des morceaux de phrases rôtis vous tombent dans la bouche. Même la toute-puissante Ponctuation n'a aucun pouvoir sur les faux-textes, une vie presque sans orthographe. Un jour pourtant, une petite ligne de faux-texte du nom de Lorem Ipsum décida de partir pour le vaste monde de la Grammaire. Le Grand Oxmox le lui déconseilla, car il y avait là-bas des milliers de méchantes virgules, de points d'interrogation sauvages et de points-virgules sournois, mais le petit faux-texte n'écouta pas. Il emballa ses sept capitales, glissa son initiale dans sa ceinture et se mit en route. Lorsqu'il atteignit les premières collines des monts Italiques, il jeta un dernier regard sur l'horizon de Lettreville, sa ville natale, sur le grand titre d'Alphabourg et sur le sous-titre de sa propre rue, l'allée des Lignes. Mélancolique, une question rhétorique coula sur sa joue, puis il reprit son chemin. En route, il rencontra une copie. La copie avertit le petit faux-texte que, là d'où elle venait, elle avait été réécrite mille fois, que tout ce qui restait de son origine était le mot \"et\", et qu'il ferait mieux de faire demi-tour et de rentrer dans son pays, en sécurité. Mais rien de ce que disait la copie ne put le convaincre, et il ne fallut pas longtemps avant que des rédacteurs perfides lui tendent une embuscade, l'enivrent</p>"},"id":"_nEOMzN6tX","isHidden":false,"type":"text"}]
+
+----
+
+Cover: []
+
+----
+
+Date: 2025-01-25 00:00:00
+
+----
+
+Author: []
+
+----
+
+Tags: forêt, arbres
+
+----
+
 Subheading: Mon Dieu, toutes ces fourmis
 
 ----

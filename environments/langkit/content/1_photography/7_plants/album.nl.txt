@@ -2,7 +2,23 @@ Title: Planten
 
 ----
 
+Cover: - file://ta7NGtnZzvMSzTEF
+
+----
+
+Headline:
+
+----
+
 Subheadline: Vooral groen
+
+----
+
+Text: <p>Dit was een heel bijzonder project. Planten zijn leuk en best mooi. Nulla vitae elit libero, a pharetra augue. Donec ullamcorper nulla non metus auctor fringilla.</p><p>Etiam porta sem malesuada magna mollis euismod. Etiam porta sem malesuada magna mollis euismod. Curabitur blandit tempus porttitor. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Nulla vitae elit libero, a pharetra augue.</p>
+
+----
+
+Tags: planten
 
 ----
 

@@ -1,1 +1,5 @@
 Title: Erreur
+
+----
+
+Text: Cette page est introuvable 😱
