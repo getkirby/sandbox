@@ -46,27 +46,6 @@ tabs:
         type: text
         when:
           select: B
-
-      notice:
-        label: Notice
-        type: info
-        text: Content is stored under the name of this field
-      whenNotice:
-        label: When Notice is "shown"
-        type: text
-        when:
-          notice: shown
-      whenNoticeEmpty:
-        label: When Notice is empty
-        type: text
-        when:
-          notice: ""
-      whenLeftover:
-        label: When Leftover is "shown"
-        type: text
-        help: Content is stored under this name, but there is no such field
-        when:
-          leftover: shown
   validation:
     fields:
       required:

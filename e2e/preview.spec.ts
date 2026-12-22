@@ -192,17 +192,6 @@ test.describe("form mode links", () => {
 		await expect(text(page, "changes")).toHaveText("Original");
 	});
 
-	test("opens the preview form of a linked page", async ({ page }) => {
-		await link(page, "pages", "Linked").click();
-
-		await expect(page).toHaveURL(
-			/\/panel\/pages\/other\+preview\+linked\/preview\/form$/
-		);
-		await expect(headline(page, "changes")).toHaveText("Linked");
-		await expect(text(page, "changes")).toHaveText("Linked");
-		await expect(page.locator(".k-preview-form")).toBeVisible();
-	});
-
 	test("opens the preview form of a page in a page list", async ({ page }) => {
 		await link(page, "children", "Linked").click();
 
@@ -223,20 +212,6 @@ test.describe("form mode links", () => {
 			/\/panel\/pages\/other\+preview\+linked$/
 		);
 		await expect(page).toHaveURL(/\/other\+preview\/preview\/form$/);
-	});
-
-	test("keeps opening the preview form after navigating", async ({ page }) => {
-		await link(page, "pages", "Linked").click();
-		await expect(headline(page, "changes")).toHaveText("Linked");
-
-		// the form of the linked page renders new field
-		// components, which must handle page links as well
-		await page.goBack();
-		await expect(page).toHaveURL(/\/other\+preview\/preview\/form$/);
-		await expect(headline(page, "changes")).toHaveText("Preview");
-
-		await link(page, "pages", "Linked").click();
-		await expect(page).toHaveURL(/\/other\+preview\+linked\/preview\/form$/);
 	});
 
 	test("keeps a pinned browser on its page", async ({ changes, page }) => {

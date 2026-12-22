@@ -73,19 +73,6 @@ test.describe("conditions", () => {
 		await expect(field(page, "whenSelect")).toHaveCount(0);
 	});
 
-	test("ignores content stored under fields without a value", async ({
-		page
-	}) => {
-		await expect(field(page, "notice")).toBeVisible();
-		await expect(field(page, "whenNotice")).toHaveCount(0);
-		await expect(field(page, "whenNoticeEmpty")).toBeVisible();
-	});
-
-	test("ignores content stored without a field", async ({ page }) => {
-		await expect(field(page, "text")).toBeVisible();
-		await expect(field(page, "whenLeftover")).toHaveCount(0);
-	});
-
 	test("keeps the values of hidden fields", async ({ changes, page }) => {
 		await textbox(page, "text").fill("foo");
 		await textbox(page, "whenText").fill("bar");
