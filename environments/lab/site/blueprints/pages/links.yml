@@ -1,0 +1,15 @@
+title: Links
+
+fields:
+  summary:
+    type: text
+    help: Follow the [writing guidelines](#guidelines)
+
+  text:
+    type: textarea
+    size: huge
+
+  guidelines:
+    type: info
+    label: Writing guidelines
+    text: <p id="guidelines">Keep paragraphs short and give every section a headline.</p>
