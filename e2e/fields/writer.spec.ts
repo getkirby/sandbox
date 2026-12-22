@@ -145,9 +145,12 @@ test.describe("clear formatting", () => {
 		await write(page, "writer", "Kirby rocks");
 		await selectLeft(page, 5);
 		await format(page, "Italic");
-		await page.keyboard.press("ControlOrMeta+ArrowLeft");
-		await page.keyboard.press("Shift+ControlOrMeta+ArrowRight");
-		await selectLeft(page, 6);
+
+		// collapses the selection and moves before the space: ProseMirror
+		// undoes a jump to the document start right after the editor got focus
+		await page.keyboard.press("ArrowLeft");
+		await page.keyboard.press("ArrowLeft");
+		await selectLeft(page, 5);
 		await format(page, "Bold");
 
 		await expect(value(page, "writer")).toHaveValue(
