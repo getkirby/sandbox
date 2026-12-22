@@ -171,6 +171,25 @@ test.describe("immediate", () => {
 		await expect(headlines.nth(1)).toHaveText(title);
 		await expectRendered(headlines.nth(2));
 	});
+
+	test("escapes queries in plain text props only once", async ({ page }) => {
+		const text = field(page, "text4");
+
+		await expect(text.locator(".k-label-text")).toHaveText(title);
+		await expect(text.locator(".k-input-before")).toHaveText(title);
+		await expect(text.locator(".k-input-after")).toHaveText(title);
+		await expect(text.getByRole("textbox")).toHaveAttribute(
+			"placeholder",
+			title
+		);
+
+		await expect(field(page, "select5").locator("option").first()).toHaveText(
+			title
+		);
+		await expect(field(page, "structure2").locator(".k-empty")).toHaveText(
+			title
+		);
+	});
 });
 
 test.describe("interaction", () => {

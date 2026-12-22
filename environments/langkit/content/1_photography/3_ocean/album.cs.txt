@@ -1,0 +1,13 @@
+Title: Oceán
+
+----
+
+Headline: Oceány jsou docela hezké
+
+----
+
+Subheadline: Modrý a plný ryb
+
+----
+
+Slug: ocean

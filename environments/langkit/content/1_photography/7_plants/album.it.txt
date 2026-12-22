@@ -1,0 +1,9 @@
+Title: Piante
+
+----
+
+Subheadline: Per lo più verdi
+
+----
+
+Slug: piante

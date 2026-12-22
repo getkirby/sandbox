@@ -133,6 +133,12 @@ class Environment
 		// link the submodules to the environment directory
 		static::linkSubmodules($public, $root);
 
+		// OPcache would otherwise keep running the previous environment's
+		// config and plugins under the same paths for up to two seconds
+		if (function_exists('opcache_reset') === true) {
+			opcache_reset();
+		}
+
 		// store the name of the environment for switching later
 		F::write($public . '/.environment', $environment);
 

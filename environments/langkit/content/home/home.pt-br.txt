@@ -1,0 +1,9 @@
+Title: Início
+
+----
+
+Headline: Bem-vindo ao Starterkit do Kirby
+
+----
+
+Subheadline: Um projeto de exemplo totalmente documentado

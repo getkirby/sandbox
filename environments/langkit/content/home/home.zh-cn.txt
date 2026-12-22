@@ -1,0 +1,13 @@
+Title: 首页
+
+----
+
+Headline:
+
+欢迎使用 Kirby 入门套件
+
+----
+
+Subheadline:
+
+一个文档齐全的示例项目

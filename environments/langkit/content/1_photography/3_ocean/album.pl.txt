@@ -1,0 +1,15 @@
+Title: Ocean
+
+----
+
+Headline:
+
+Oceany są całkiem ładne
+
+----
+
+Subheadline: Niebieski i pełen ryb
+
+----
+
+Slug: ocean

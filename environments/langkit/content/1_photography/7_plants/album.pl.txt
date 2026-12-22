@@ -1,0 +1,9 @@
+Title: Rośliny
+
+----
+
+Subheadline: Głównie zielone
+
+----
+
+Slug: rosliny

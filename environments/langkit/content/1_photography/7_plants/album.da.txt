@@ -1,0 +1,9 @@
+Title: Planter
+
+----
+
+Subheadline: Mest grønt
+
+----
+
+Slug: planter

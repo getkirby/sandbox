@@ -527,6 +527,27 @@ tabs:
         text: "{< page.children.first.safestring >}"
         help: "{< page.children.first.safestring >}"
         width: 1/3
+      text4:
+        label: "{{ page.children.first.title }}"
+        type: text
+        after: "{{ page.children.first.title }}"
+        before: "{{ page.children.first.title }}"
+        placeholder: "{{ page.children.first.title }}"
+      select5:
+        label: Select (with query in placeholder)
+        type: select
+        options:
+          - test
+        placeholder: "{{ page.children.first.title }}"
+        width: 1/2
+      structure2:
+        label: Structure (with query in empty text)
+        type: structure
+        empty: "{{ page.children.first.title }}"
+        fields:
+          text:
+            type: text
+        width: 1/2
   interaction:
     fields:
       info5:

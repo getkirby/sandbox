@@ -1,0 +1,29 @@
+Title: Das Universum erkunden
+
+----
+
+Text: [{"content":{"text":"<p>Weit, weit weg, hinter den Wortbergen, fern der Länder Vokalien und Konsonantien, leben die Blindtexte. Abgeschieden wohnen sie in Buchstabhausen an der Küste des Semantik, eines großen Sprachozeans. Ein kleiner Fluss namens Duden fließt durch <strong>ihren</strong> Ort und versorgt ihn mit den nötigen Regelialien. Es ist ein paradiesmatisches Land, in dem einem gebratene Satzteile in den Mund fliegen. Nicht einmal von der allmächtigen Interpunktion werden die Blindtexte beherrscht – ein geradezu unorthografisches Leben. Eines Tages aber beschloss eine kleine Zeile Blindtext, ihr Name war Lorem Ipsum, hinauszugehen in die weite Grammatik.</p>"},"id":"_MtYF6qOmq","isHidden":false,"type":"text"},{"content":{"location":"kirby","image":["file://MrWuC60zAdcIV4ok"],"src":"","alt":"In die Sterne schauen","caption":"In die Sterne schauen","link":"","ratio":"","crop":"false"},"id":"_200yrtaus","isHidden":false,"type":"image"},{"content":{"text":"<p><strong>Der große Oxmox</strong> riet ihr davon ab, da es dort wimmele von bösen Kommata, wilden Fragezeichen und hinterhältigen Semikoli, doch das Blindtextchen ließ sich nicht beirren. Es packte seine sieben Versalien, schob sich sein Initial in den Gürtel und machte sich auf den Weg. Als es die ersten Hügel des <a href=\"https://getkirby.com\" rel=\"noopener noreferrer nofollow\">Kursivgebirges</a> erklommen hatte, warf es einen letzten Blick zurück auf die Skyline seiner Heimatstadt Buchstabhausen, die Headline von Alphabetdorf und die Subline seiner eigenen Straße, der Zeilengasse. Wehmütig lief ihm eine rhetorische Frage über die Wange, dann setzte es seinen Weg fort. Unterwegs traf es eine Copy.</p>"},"id":"_J5cUP6Q8A","isHidden":false,"type":"text"},{"content":{"text":"Die Zeit fliegt wie ein Pfeil; Fruchtfliegen mögen eine Banane","citation":"<a href=\"https://en.wikipedia.org/wiki/Anthony_Oettinger\" rel=\"noopener noreferrer nofollow\">Anthony Oettinger</a>"},"id":"_sxaa7bs0y","isHidden":false,"type":"quote"},{"content":{"level":"h2","text":"Hier kommt eine Überschrift hin"},"id":"_mg1sjf8a6","isHidden":false,"type":"heading"},{"content":{"text":"<p>Doch alles Gutzureden der <u>Copy</u> konnte es nicht überzeugen, und so dauerte es nicht lange, bis ihm ein paar heimtückische Werbetexter auflauerten, es betrunken machten mit Longe und Parole und es dann in ihre Agentur schleppten, wo sie es für ihre <em>Projekte</em> wieder und wieder missbrauchten. Und wenn es nicht umgeschrieben wurde, dann benutzen sie es noch heute. Weit, weit weg, hinter den Wortbergen, fern der Länder Vokalien und Konsonantien, leben die Blindtexte. Abgeschieden wohnen sie in Buchstabhausen an der Küste des Semantik, eines großen Sprachozeans.</p>"},"id":"_1gcmahr5x","isHidden":false,"type":"text"},{"content":{"location":"","url":"https://vimeo.com/54400762","video":[],"poster":[],"caption":"Das habe ich bei der Suche nach Sternen auf Vimeo gefunden","autoplay":"false","muted":"true","loop":"false","controls":"true","preload":""},"id":"_d5m9sxprv","isHidden":false,"type":"video"},{"content":{"text":"## Das hier wurde mit gutem altem Markdown erstellt\n\nDu kannst es mit den anderen Blöcken mischen und bist damit noch **flexibler**. Markdown lässt sich auch mit HTML <strong>mischen</strong>, was praktisch ist. Und natürlich sind auch (link: https://getkirby.com text: Kirbytags) ziemlich cool."},"id":"_mxb6p3yof","isHidden":false,"type":"markdown"},{"content":{"text":"<ul><li><p>Schau mal, eine Liste</p></li><li><p>Mit ein paar schönen Aufzählungspunkten</p></li><li><p>Hier ist noch einer</p><ol><li><p>Das ist eine verschachtelte Liste</p></li><li><p>Mit noch mehr Listenpunkten</p></li><li><p>Gemischte Listentypen sind auch möglich</p></li></ol></li></ul>"},"id":"b664b628-4782-4fc5-8b97-8fe6bb57f7fc","isHidden":false,"type":"list"},{"content":{"level":"h2","text":"Sterne, Sterne, Sterne"},"id":"_u6rqirt17","isHidden":false,"type":"heading"},{"content":{"text":"<p>Donec ullamcorper nulla non metus auctor fringilla. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Etiam porta sem malesuada magna <code>mollis</code> euismod. Nulla vitae elit libero, a pharetra augue. Nullam quis risus eget urna mollis ornare vel eu leo. Aenean lacinia bibendum nulla sed consectetur. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit.</p>"},"id":"_35hdmhopv","isHidden":false,"type":"text"},{"content":{"code":"<?php foreach ($page->text()->toBlocks() as $block): ?>\n<div class=\"block block-type-<?= $block->type() ?>\"\n  <?= $block->type() ?>\n</div>\n<?php endforeach ?>","language":"php"},"id":"_l0ugjspzr","isHidden":false,"type":"code"},{"content":{"level":"h3","text":"Letzte Überschrift – versprochen!"},"id":"_9ossz5bvo","isHidden":false,"type":"heading"},{"content":{"text":"<p>Aenean lacinia bibendum nulla sed consectetur. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Nullam id dolor id nibh ultricies vehicula ut id elit. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>"},"id":"_uxnakchw6","isHidden":false,"type":"text"}]
+
+----
+
+Cover: - 'file://hRM73pPgR7APXqfQ'
+
+----
+
+Date: 2025-06-24 00:00:00
+
+----
+
+Author: []
+
+----
+
+Tags: Universum, Himmel
+
+----
+
+Subheading: Unsere Reise an den Rand des Nirgendwo
+
+----
+
+Slug: das-universum-erkunden

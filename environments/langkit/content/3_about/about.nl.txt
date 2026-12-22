@@ -1,0 +1,35 @@
+Title: Over ons
+
+----
+
+Address: Mægazine Inc. <br>Sesamstraat 1 <br>Gotham City <br>VS
+
+----
+
+Email: mail@maegazine.com
+
+----
+
+Phone: +49 1234 5678
+
+----
+
+Social:
+
+-
+  platform: YouTube
+  url: https://youtube.com/kirbycasts
+-
+  platform: Instagram
+  url: https://instagram.com/getkirby
+-
+  platform: Discord
+  url: https://chat.getkirby.com
+
+----
+
+Text: <p>Heel ver weg, achter de woordbergen, ver van de landen Vocalië en Consonantië, leven de blinde teksten. Afgezonderd wonen ze in Letterhuizen, aan de kust van de Semantiek, een grote taaloceaan. Een riviertje genaamd Duden stroomt langs hun dorp en voorziet het van de nodige regels. Het is een paradijselijk land, waar gebraden zinsdelen je zo in de mond vliegen. Zelfs de almachtige Interpunctie heeft geen macht over de blinde teksten, een bijna onorthografisch leven. Op een dag besloot een klein regeltje blinde tekst, Lorem Ipsum genaamd, echter te vertrekken naar de wijde wereld van de Grammatica. De Grote Oxmox raadde het af, want het wemelde daar van de boze komma's, wilde vraagtekens en achterbakse puntkomma's, maar het blinde tekstje luisterde niet. Het pakte zijn zeven hoofdletters, stak zijn initiaal in zijn riem en ging op weg. Toen het de eerste heuvels van het Cursiefgebergte bereikte, keek het nog één keer om naar de skyline van zijn geboorteplaats Letterhuizen, de kop van Alfabetdorp en de onderkop van zijn eigen straat, de Regelsteeg. Weemoedig rolde er een retorische vraag over zijn wang, daarna vervolgde het zijn weg. Onderweg kwam het een kopie tegen.</p>
+
+----
+
+Slug: over-ons

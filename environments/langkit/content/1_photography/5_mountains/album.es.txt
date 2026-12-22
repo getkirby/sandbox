@@ -1,0 +1,13 @@
+Title: Montañas
+
+----
+
+Headline: Montañas
+
+----
+
+Subheadline: ¿De dónde vienen?
+
+----
+
+Slug: montanas

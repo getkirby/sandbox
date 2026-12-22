@@ -1,0 +1,13 @@
+Title: Animaux
+
+----
+
+Headline: Les animaux comme leaders
+
+----
+
+Description: Que dit le renard ?
+
+----
+
+Slug: animaux

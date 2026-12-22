@@ -61,11 +61,14 @@ test.describe("overview", () => {
 			"Site Content",
 			"Site Files"
 		]);
+		// the lab also lists a page called "Preview"
+		const buttons = page.locator(".k-view-buttons");
+
 		await expect(
-			page.getByRole("main").getByRole("link", { name: "Preview" })
+			buttons.getByRole("link", { name: "Preview" })
 		).toHaveAttribute("href", /\/panel\/site\/preview\/form$/);
 		await expect(
-			page.getByRole("main").getByRole("link", { name: "Reference" })
+			buttons.getByRole("link", { name: "Reference" })
 		).toHaveAttribute("href", "https://getkirby.com/docs/reference");
 	});
 
@@ -156,7 +159,7 @@ test.describe("content", () => {
 		await dialog(page).locator("input").fill("Lab Renamed");
 		await dialog(page).getByRole("button", { name: "Rename" }).click();
 		await expect(heading(page, "Lab Renamed", 1)).toBeVisible();
-		await expect(page).toHaveTitle("Lab Renamed | Lab Renamed");
+		await expect(page).toHaveTitle("Lab Renamed");
 
 		// other views use the new site name without reloading the Panel
 		await page

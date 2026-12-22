@@ -16,7 +16,7 @@ test("Site", async ({ page }) => {
 	await open(page, "Site");
 
 	await expect(page).toHaveURL(/\/panel\/site$/);
-	await expect(page).toHaveTitle("Lab | Lab");
+	await expect(page).toHaveTitle("Lab");
 	await expect(heading(page, "Lab", 1)).toBeVisible();
 
 	const main = page.getByRole("main");
@@ -31,7 +31,7 @@ test("Lab", async ({ page }) => {
 	await open(page, "Lab");
 
 	await expect(page).toHaveURL(/\/panel\/lab$/);
-	await expect(page).toHaveTitle("Lab | Lab");
+	await expect(page).toHaveTitle("Lab");
 	await expect(heading(page, "Lab", 1)).toBeVisible();
 
 	const main = page.getByRole("main");

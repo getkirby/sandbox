@@ -1,0 +1,13 @@
+Title: Hav
+
+----
+
+Headline: Hav är ganska fina
+
+----
+
+Subheadline: Blått med massor av fisk
+
+----
+
+Slug: hav

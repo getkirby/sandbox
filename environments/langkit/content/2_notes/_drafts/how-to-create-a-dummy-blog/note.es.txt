@@ -1,0 +1,5 @@
+Title: Cómo crear un blog de prueba
+
+----
+
+Slug: como-crear-un-blog-de-prueba

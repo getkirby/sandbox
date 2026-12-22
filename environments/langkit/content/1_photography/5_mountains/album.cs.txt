@@ -1,0 +1,13 @@
+Title: Hory
+
+----
+
+Headline: Hory
+
+----
+
+Subheadline: Odkud se berou?
+
+----
+
+Slug: hory

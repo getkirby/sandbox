@@ -1,0 +1,15 @@
+Title: Góry
+
+----
+
+Headline: Góry
+
+----
+
+Subheadline:
+
+Skąd się biorą?
+
+----
+
+Slug: gory

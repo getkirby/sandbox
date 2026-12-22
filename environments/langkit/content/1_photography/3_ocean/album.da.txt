@@ -1,0 +1,13 @@
+Title: Hav
+
+----
+
+Headline: Have er ret flotte
+
+----
+
+Subheadline: Blåt med masser af fisk
+
+----
+
+Slug: hav

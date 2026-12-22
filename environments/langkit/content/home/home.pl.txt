@@ -1,0 +1,9 @@
+Title: Strona główna
+
+----
+
+Headline: Witamy w Starterkicie Kirby
+
+----
+
+Subheadline: W pełni udokumentowany przykładowy projekt
