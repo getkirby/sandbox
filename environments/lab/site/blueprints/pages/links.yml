@@ -5,6 +5,14 @@ fields:
     type: text
     help: Follow the [writing guidelines](#guidelines)
 
+  links:
+    type: info
+    label: Links
+    text: |
+      - [Other examples](pages/other)
+      - <a href="pages/other" target="_blank">Other examples in a new tab</a>
+      - [Kirby website](https://getkirby.com)
+
   text:
     type: textarea
     size: huge
