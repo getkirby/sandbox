@@ -8,7 +8,7 @@ const link = (page: Page, name: string) =>
 
 test.describe("anchors", () => {
 	const anchor = (page: Page) =>
-		page.getByRole("link", { name: "writing guidelines" });
+		page.getByRole("link", { exact: true, name: "writing guidelines" });
 
 	const target = (page: Page) => page.locator("#guidelines");
 
@@ -31,6 +31,16 @@ test.describe("anchors", () => {
 		await expect(target(page)).not.toBeInViewport();
 
 		await anchor(page).click();
+
+		await expect(page).toHaveURL(/\/other\+links#guidelines$/);
+		await expect(target(page)).toBeInViewport();
+	});
+
+	test("moves to an anchor via the view path", async ({ page }) => {
+		await page.goto(url);
+		await expect(target(page)).not.toBeInViewport();
+
+		await link(page, "Writing guidelines via the view path").click();
 
 		await expect(page).toHaveURL(/\/other\+links#guidelines$/);
 		await expect(target(page)).toBeInViewport();

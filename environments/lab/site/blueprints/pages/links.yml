@@ -9,6 +9,7 @@ fields:
     type: info
     label: Links
     text: |
+      - [Writing guidelines via the view path](pages/other+links#guidelines)
       - [Other examples](pages/other)
       - <a href="pages/other" target="_blank">Other examples in a new tab</a>
       - [Kirby website](https://getkirby.com)
