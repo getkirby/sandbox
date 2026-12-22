@@ -159,7 +159,7 @@ test.describe("content", () => {
 		await dialog(page).locator("input").fill("Lab Renamed");
 		await dialog(page).getByRole("button", { name: "Rename" }).click();
 		await expect(heading(page, "Lab Renamed", 1)).toBeVisible();
-		await expect(page).toHaveTitle("Lab Renamed | Lab Renamed");
+		await expect(page).toHaveTitle("Lab Renamed");
 
 		// other views use the new site name without reloading the Panel
 		await page
