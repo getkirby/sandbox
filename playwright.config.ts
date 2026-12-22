@@ -16,11 +16,25 @@ export default defineConfig({
 				...devices["Desktop Chrome"],
 				storageState: authFile
 			}
+		},
+		{
+			// specs next to the Panel lab examples in the Kirby repo
+			dependencies: ["setup"],
+			name: "kirby",
+			testDir: "kirby/panel/lab",
+			testMatch: /.*\.e2e\.ts/,
+			use: {
+				...devices["Desktop Chrome"],
+				storageState: authFile
+			}
 		}
 	],
 	reporter: process.env.CI ? "github" : "list",
 	retries: process.env.CI ? 2 : 0,
 	testDir: "e2e",
+	// resolves `@sandbox` in the Kirby specs, which would
+	// otherwise use the closer `kirby/panel/tsconfig.json`
+	tsconfig: "./tsconfig.json",
 	use: {
 		baseURL: process.env.SANDBOX_URL ?? "https://sandbox.test",
 		ignoreHTTPSErrors: true,
