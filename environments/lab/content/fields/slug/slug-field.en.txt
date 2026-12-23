@@ -2,7 +2,19 @@ Title: Slug
 
 ----
 
+Allowwithvalue: _Foo Bar_
+
+----
+
 Disabledwithvalue: this-is-a-slug
+
+----
+
+Source: Hello World
+
+----
+
+Syncwithvalue: custom
 
 ----
 

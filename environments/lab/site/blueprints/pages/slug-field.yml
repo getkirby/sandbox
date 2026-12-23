@@ -41,6 +41,31 @@ tabs:
         type: slug
         help: Some help text
 
+  allow:
+    fields:
+      allow:
+        type: slug
+        allow: a-z0-9_
+      allowWithValue:
+        type: slug
+        allow: a-z0-9_
+
+  sources:
+    fields:
+      source:
+        type: text
+      sync:
+        type: slug
+        sync: source
+      syncWithValue:
+        type: slug
+        sync: source
+      wizard:
+        type: slug
+        wizard:
+          field: source
+          text: Create from source
+
   validation:
     fields:
       required:

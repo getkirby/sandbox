@@ -205,6 +205,22 @@ test.describe("changes", () => {
 		expect(existsSync(`${target}/kirby.pdf`)).toBe(false);
 	});
 
+	test("allows dots, underscores and @ in names", async ({ page }) => {
+		await page.goto(`${base}/kirby.pdf`);
+		await openSettingsDialog(page, "Rename");
+
+		const input = dialog(page).getByRole("textbox");
+		await input.fill("");
+		await input.pressSequentially("kirby_v1.2@2x_");
+		await expect(input).toHaveValue("kirby_v1.2@2x_");
+
+		// submits without leaving the input
+		await input.press("Enter");
+
+		await expect(heading(page, "kirby_v1.2@2x.pdf", 1)).toBeVisible();
+		expect(existsSync(`${target}/kirby_v1.2@2x.pdf`)).toBe(true);
+	});
+
 	test("selects the name when opening the rename dialog", async ({ page }) => {
 		await page.goto(`${base}/kirby.pdf`);
 		await openSettingsDialog(page, "Rename");

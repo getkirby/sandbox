@@ -53,6 +53,17 @@ test("sanitizes the URL", async ({ page }) => {
 	await expect(slug(page)).toHaveValue("neue-url-farben");
 });
 
+test("trims the URL when submitting with Enter", async ({ page }) => {
+	await openSettingsDialog(page, "Change URL");
+	await slug(page).fill("");
+	await slug(page).pressSequentially("New URL!");
+	await expect(slug(page)).toHaveValue("new-url-");
+	await slug(page).press("Enter");
+
+	await expect(dialog(page)).toBeHidden();
+	expect(folders()).toContain("3_new-url");
+});
+
 test("creates the URL from the title", async ({ page }) => {
 	await openSettingsDialog(page, "Change URL");
 	await dialog(page).locator(".k-field-name-title input").fill("Fresh Title");
