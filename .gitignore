@@ -24,3 +24,6 @@ node_modules
 
 # issue drafts
 /issues
+
+# git worktrees
+/worktrees
