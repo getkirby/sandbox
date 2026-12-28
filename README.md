@@ -101,6 +101,9 @@ npm run test:e2e
 # or only some specs, filtered by file path
 npm run test:e2e -- login users e2e/fields/
 
+# or only the specs from kirby/panel/lab
+npm run test:e2e -- --project kirby
+
 # or run them in Playwright's UI mode
 npm run test:e2e:ui
 ```
@@ -111,6 +114,22 @@ While `npm run dev` is running in `kirby/panel`, the tests run against the curre
 
 > [!CAUTION]
 > Every test run starts with a fresh install of the lab environment. This will delete all unstored content, accounts and sessions in your sandbox.
+
+### Specs for Panel lab examples
+
+Specs for the Panel lab examples live in the Kirby repo, as `index.e2e.ts` next to the example's `index.vue` in `kirby/panel/lab`. They import the fixtures from `@sandbox`, open their example with `lab()` (or one of its tabs with `lab("2_tab")`) and find a single example on the page by its label with `example()`:
+
+```ts
+import { dialog, example, expect, test } from "@sandbox";
+
+test("opens the remove dialog", async ({ lab, page }) => {
+  await lab();
+  await example(page, "default").getByRole("button", { name: "Open" }).click();
+  await expect(dialog(page)).toBeVisible();
+});
+```
+
+Specs that need blueprints, content or accounts of the lab environment stay in `/e2e`.
 
 ## Creating environments
 
