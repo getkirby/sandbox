@@ -1,0 +1,24 @@
+title: Links
+
+fields:
+  summary:
+    type: text
+    help: Follow the [writing guidelines](#guidelines)
+
+  links:
+    type: info
+    label: Links
+    text: |
+      - [Writing guidelines via the view path](pages/other+links#guidelines)
+      - [Other examples](pages/other)
+      - <a href="pages/other" target="_blank">Other examples in a new tab</a>
+      - [Kirby website](https://getkirby.com)
+
+  text:
+    type: textarea
+    size: huge
+
+  guidelines:
+    type: info
+    label: Writing guidelines
+    text: <p id="guidelines">Keep paragraphs short and give every section a headline.</p>
